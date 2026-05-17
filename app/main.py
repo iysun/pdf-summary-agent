@@ -1,8 +1,13 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.database import init_db
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 from app.repositories import DocumentRepository
 from app.repositories.deps import get_document_repository
 from app.schemas import DocumentCreateResponse, DocumentListResponse, DocumentResponse
@@ -26,6 +31,13 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/")
+async def serve_frontend() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/health")

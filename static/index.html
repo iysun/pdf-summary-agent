@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF 摘要 Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">📄</span>
+          <div>
+            <h1>PDF 摘要 Agent</h1>
+            <p>上传 PDF，自动提取关键信息并生成摘要</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>上传文档</h2>
+            <div id="dropzone" class="dropzone" tabindex="0">
+              <input id="file-input" type="file" accept=".pdf,application/pdf" hidden />
+              <p class="dropzone-title">拖拽 PDF 到此处</p>
+              <p class="dropzone-hint">或点击选择文件</p>
+            </div>
+            <p id="upload-status" class="status-line" hidden></p>
+          </section>
+
+          <section class="panel panel-grow">
+            <div class="panel-head">
+              <h2>历史记录</h2>
+              <button id="btn-refresh" class="btn btn-ghost" type="button">刷新</button>
+            </div>
+            <ul id="doc-list" class="doc-list"></ul>
+            <p id="list-empty" class="empty-hint">暂无文档</p>
+          </section>
+        </aside>
+
+        <section class="content panel">
+          <div id="detail-empty" class="detail-empty">
+            <p>选择左侧文档，或上传新的 PDF 开始分析</p>
+          </div>
+          <div id="detail-view" class="detail-view" hidden>
+            <header class="detail-header">
+              <div>
+                <h2 id="detail-filename"></h2>
+                <p id="detail-meta" class="meta"></p>
+              </div>
+              <span id="detail-badge" class="badge"></span>
+            </header>
+
+            <div id="detail-error" class="alert alert-error" hidden></div>
+
+            <article id="detail-summary" class="block" hidden>
+              <h3>摘要</h3>
+              <p id="summary-text"></p>
+            </article>
+
+            <article id="detail-keyinfo" class="block" hidden>
+              <h3>关键信息</h3>
+              <div id="keyinfo-grid" class="keyinfo-grid"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/js/app.js" type="module"></script>
+  </body>
+</html>
